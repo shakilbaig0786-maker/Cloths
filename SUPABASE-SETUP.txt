@@ -1,0 +1,33 @@
+MIRZA CLOTHS — SUPABASE + CLOUDFLARE SETUP
+
+1) Create a Supabase project at https://supabase.com/dashboard.
+2) In Supabase, open SQL Editor > New query. Open supabase/schema.sql from this package,
+   paste the complete SQL, and click Run.
+3) In Project Settings > API (or Data API / API Keys, depending on dashboard version),
+   copy the Project URL and the publishable key (or legacy anon key).
+4) Edit mirza_launch_fixed/supabase-config.js and set:
+   window.MIRZA_SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+   window.MIRZA_SUPABASE_ANON_KEY = 'YOUR_PUBLISHABLE_OR_ANON_KEY';
+   The provided config has the project URL and public client key already entered.
+5) Create an admin user in Supabase Authentication > Users.
+6) IMPORTANT: An admin must have app_metadata.role = 'admin'. Set this securely from
+   Supabase's server-side Admin API / trusted server environment. Never put a service_role
+   or secret key in browser JavaScript. Do not set this role using user-editable user_metadata.
+   Until this role is assigned, admin login may authenticate but will not be allowed to read orders.
+7) Upload the CONTENTS of mirza_launch_fixed to your Cloudflare Pages/Worker static-assets
+   website directory. Keep admin.html, admin.js, script.js, style.css, sw.js, manifest and icons.
+8) Open https://YOUR-DOMAIN/admin.html and sign in with the admin user's email/password.
+
+ORDER FLOW
+- Customer requests are inserted into public.orders using the public client key and RLS.
+- Admin reads and updates are restricted by RLS to authenticated users with app_metadata.role=admin.
+- The customer order form still hands the prepared order to WhatsApp. Its local order history
+  remains device-local; it is not a cloud customer-account system.
+- Reference image uploads are not included in this release; the WhatsApp message asks the
+  customer to attach the image manually.
+
+SECURITY
+- The publishable/anon key is designed to be public when Row Level Security is enabled.
+- Never expose Supabase service_role or secret keys in HTML, JavaScript, or a public ZIP.
+- Configure Supabase Auth email/password settings and strong admin credentials.
+- Test with one customer order and one admin account before announcing the system as live.

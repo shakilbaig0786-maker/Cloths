@@ -1,0 +1,14 @@
+{
+  "name": "Mirza Cloths — Custom Clothing",
+  "short_name": "Mirza Cloths",
+  "description": "Design and order clothing customized for you.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ee",
+  "theme_color": "#171513",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

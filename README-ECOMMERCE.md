@@ -14,6 +14,20 @@ This package upgrades the uploaded Mirza Cloths website into a ready-to-wear fas
 - Local Preview mode in the admin. Local Preview data is stored only in that browser and is not a production admin system.
 - Original uploaded brand/reference images retained in `assets/` for visual reference.
 
+
+## Continuous Shop navigation and product publishing
+
+The Dresses and Collections navigation links now open the existing `shop.html` catalogue
+(with a category filter where applicable), rather than sending shoppers to separate
+category pages. The existing visual theme and product-card styling are retained.
+
+For live product publishing, do not use **OPEN LOCAL PREVIEW**. Sign in through Supabase
+Auth with an account whose trusted `app_metadata` contains `role: admin`. Run the full
+`supabase/schema.sql` in the correct Supabase project so the `products` table, `product-media`
+storage bucket and their row/storage policies exist. Then sign out and sign in again to
+refresh the admin token. Local Preview data is browser-only and does not sync to the live
+website or other devices.
+
 ## Start a local preview
 
 1. Unzip the package.

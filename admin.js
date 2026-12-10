@@ -1,4 +1,4 @@
-(()=>{'use strict';const $=id=>document.getElementById(id),cfg={url:(window.MIRZA_SUPABASE_URL||'').replace(/\/$/,''),key:window.MIRZA_SUPABASE_ANON_KEY||''};let token='',mode='demo',products=[],orders=[],categories=['T-Shirts','Dresses','Shirts','Bottoms','Co-ord Sets','Hoodies','Denim','Outerwear','Accessories'],editingImages=[],selectedProductFiles=[];const seed=[];function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}function msg(t){$('loginMessage').textContent=t}function getLocal(k,f){try{return JSON.parse(localStorage.getItem('mirza_'+k)||'null')??f}catch{return f}}function setLocal(k,v){localStorage.setItem('mirza_'+k,JSON.stringify(v))}async function api(path,opts={}){let r=await fetch(cfg.url+path,{...opts,headers:{apikey:cfg.key,Authorization:'Bearer '+(token||cfg.key),'Content-Type':'application/json',...(opts.headers||{})}});let d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.message||d?.msg||d?.error||'Request failed '+r.status);return d}function enter(m){mode=m;$('loginView').hidden=true;$('dashboardView').hidden=false;$('logoutBtn').hidden=false;$('modeBadge').textContent=mode==='demo'?'LOCAL PREVIEW':'SUPABASE CONNECTED';$('modeBadge').style.color=mode==='demo'?'#e3c78f':'#a7d1a8';loadAll()}
+(()=>{'use strict';const $=id=>document.getElementById(id),cfg={url:(window.MIRZA_SUPABASE_URL||'').replace(/\/$/,''),key:window.MIRZA_SUPABASE_ANON_KEY||''};let token='',mode='demo',products=[],orders=[],categories=['T-Shirts','Dresses','Shirts','Bottoms','Co-ord Sets','Hoodies','Denim','Outerwear','Accessories'],editingImages=[],selectedProductFiles=[];const seed=[];function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}function msg(t){$('loginMessage').textContent=t}function getLocal(k,f){try{return JSON.parse(localStorage.getItem('mirza_'+k)||'null')??f}catch{return f}}function setLocal(k,v){localStorage.setItem('mirza_'+k,JSON.stringify(v))}async function api(path,opts={}){let r=await fetch(cfg.url+path,{...opts,headers:{apikey:cfg.key,Authorization:'Bearer '+(token||cfg.key),'Content-Type':'application/json',...(opts.headers||{})}});let d=await r.json().catch(()=>null);if(!r.ok)throw Error([d?.message,d?.details,d?.hint,d?.msg,d?.error].filter(Boolean).join(' — ')||'Request failed '+r.status);return d}function enter(m){mode=m;$('loginView').hidden=true;$('dashboardView').hidden=false;$('logoutBtn').hidden=false;$('modeBadge').textContent=mode==='demo'?'LOCAL PREVIEW':'SUPABASE CONNECTED';$('modeBadge').style.color=mode==='demo'?'#e3c78f':'#a7d1a8';loadAll()}
 $('loginBtn').onclick=async()=>{if(!cfg.url||!cfg.key)return msg('Supabase is not configured. Use local preview or set your project URL and anon key.');try{let d=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('loginEmail').value.trim(),password:$('loginPassword').value})});token=d.access_token;enter('supabase')}catch(e){msg(e.message)}};$('demoBtn').onclick=()=>enter('demo');$('logoutBtn').onclick=()=>{token='';$('dashboardView').hidden=true;$('loginView').hidden=false;$('logoutBtn').hidden=true};
 async function loadAll(){if(mode==='demo'){products=getLocal('products',[]);orders=getLocal('orders',[]);categories=getLocal('categories',categories)}else{try{[products,orders]=await Promise.all([api('/rest/v1/products?select=*&order=created_at.desc'),api('/rest/v1/store_orders?select=*&order=created_at.desc')]);let c=await api('/rest/v1/categories?select=*&order=name');categories=c.map(x=>x.name)}catch(e){alert('Could not load store data: '+e.message);return}}renderAll()}
 function renderAll(){ $('statProducts').textContent=products.length;$('statStock').textContent=products.reduce((a,p)=>a+Number(p.stock||0),0);$('statOrders').textContent=orders.length;$('statSales').textContent=money(orders.filter(o=>o.payment_status==='paid').reduce((a,o)=>a+Number(o.total||0),0));$('recentOrders').innerHTML=orders.slice(0,5).map(orderHtml).join('')||'<p class="admin-muted">No orders yet.</p>';renderProducts();renderCategories();renderOrders();fillCategorySelect();loadBannerSettings();loadStoreSettings()}
@@ -21,7 +21,7 @@ async function uploadFile(file){
  const path='products/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safeName;
  const r=await fetch(cfg.url+'/storage/v1/object/product-media/'+path,{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+token,'Content-Type':file.type,'x-upsert':'true'},body:file});
  const d=await r.json().catch(()=>({}));
- if(!r.ok)throw Error(d.message||d.error||d.msg||('Photo upload failed ('+r.status+'). Check that the Supabase product-media storage bucket exists and allows uploads.'));
+ if(!r.ok)throw Error([d.message,d.error,d.msg,d.statusCode].filter(Boolean).join(' — ')||('Photo upload failed ('+r.status+'). Check the product-media bucket and admin upload permission.'));
  return cfg.url+'/storage/v1/object/public/product-media/'+path;
 }
 $('pImageFile').onchange=()=>{
@@ -33,40 +33,73 @@ $('pImageFile').onchange=()=>{
   renderImagePreview();
  };
 $('productForm').onsubmit=async e=>{
- e.preventDefault();
- const submit=$('productForm').querySelector('[type="submit"]');
- if(submit.disabled)return;
- submit.disabled=true;
- const originalText=submit.textContent;
- submit.textContent='UPLOADING & SAVING…';
- try{
-  const files=Array.from($('pImageFile').files||[]);
-  if(files.some(f=>!f.type.startsWith('image/')))throw Error('Please select image files only.');
-  if(files.some(f=>f.size>12*1024*1024))throw Error('Each product photo must be smaller than 12 MB.');
-  const uploaded=[];
-  for(let i=0;i<files.length;i++){
-   $('productMessage').textContent='Uploading photo '+(i+1)+' of '+files.length+'…';
-   uploaded.push(await uploadFile(files[i]));
+  e.preventDefault();
+  const submit=$('productForm').querySelector('[type="submit"]');
+  if(submit.disabled)return;
+  submit.disabled=true;
+  const originalText=submit.textContent;
+  submit.textContent='UPLOADING & SAVING…';
+  $('productMessage').textContent='Saving product…';
+  try{
+   const files=Array.from($('pImageFile').files||[]);
+   if(files.some(f=>!f.type||!f.type.startsWith('image/')))throw Error('Please select image files only.');
+   if(files.some(f=>f.size>12*1024*1024))throw Error('Each photo must be smaller than 12 MB.');
+   const uploaded=[];
+   for(let i=0;i<files.length;i++){
+    $('productMessage').textContent='Uploading photo '+(i+1)+' of '+files.length+'…';
+    uploaded.push(await uploadFile(files[i]));
+   }
+   const allImages=[...editingImages,...uploaded].filter(Boolean);
+   const p={name:$('pName').value.trim(),category:$('pCategory').value,price:Number($('pPrice').value),mrp:Number($('pCompare').value)||0,compare_at:Number($('pCompare').value)||0,stock:Number($('pStock').value),tag:$('pTag').value.trim(),sizes:$('pSizes').value.split(',').map(x=>x.trim()).filter(Boolean),colors:$('pColors').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('pDescription').value.trim(),features:$('pFeatures').value.split(',').map(x=>x.trim()).filter(Boolean),material:$('pMaterial').value.trim(),care:$('pCare').value.trim(),sku:$('pSku').value.trim(),active:$('pActive').checked,image:allImages[0]||'',images:allImages};
+   if(!p.image)throw Error('Upload at least one product image.');
+   const id=$('pId').value;
+   let savedProduct=null;
+   if(mode==='demo'){
+    if(id){
+     const i=products.findIndex(x=>String(x.id)===id);
+     if(i<0)throw Error('This product could not be found. Refresh the product list and try again.');
+     products[i]={...products[i],...p};
+     savedProduct=products[i];
+    }else{
+     savedProduct={...p,id:'p'+Date.now(),created_at:new Date().toISOString()};
+     products.unshift(savedProduct);
+    }
+    setLocal('products',products);
+   }else{
+    const result=id
+     ? await api('/rest/v1/products?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(p)})
+     : await api('/rest/v1/products',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(p)});
+    savedProduct=Array.isArray(result)?result[0]:null;
+    if(!savedProduct)throw Error('The save request completed but Supabase did not return the saved product. Check the Products table and permissions, then refresh the list.');
+   }
+   // Return to the Products List immediately after a successful save.
+   if(mode==='supabase'){
+    try{
+     products=await api('/rest/v1/products?select=*&order=created_at.desc');
+    }catch(refreshError){
+     if(id){
+      const at=products.findIndex(x=>String(x.id)===String(id));
+      if(at>=0)products[at]={...products[at],...savedProduct};
+      else products.unshift(savedProduct);
+     }else products.unshift(savedProduct);
+     $('productListMessage').textContent='Product saved. The list could not refresh from the server: '+refreshError.message;
+    }
+   }
+   $('pImageFile').value='';
+   selectedProductFiles=[];
+   editingImages=savedProduct.images||allImages;
+   $('productEditor').hidden=true;
+   $('productListMessage').textContent='Product saved successfully and added to your Products List.';
+   $('productList').scrollIntoView({behavior:'smooth',block:'start'});
+   renderProducts();
+   $('statProducts').textContent=products.length;
+   $('statStock').textContent=products.reduce((a,x)=>a+Number(x.stock||0),0);
+  }catch(err){
+   $('productMessage').textContent=err.message||'Could not save product. Please try again.';
+  }finally{
+   submit.disabled=false;
+   submit.textContent=originalText;
   }
-  const allImages=[...editingImages,...uploaded].filter(Boolean);
-  const p={name:$('pName').value.trim(),category:$('pCategory').value,price:Number($('pPrice').value),mrp:Number($('pCompare').value)||0,compare_at:Number($('pCompare').value)||0,stock:Number($('pStock').value),tag:$('pTag').value.trim(),sizes:$('pSizes').value.split(',').map(x=>x.trim()).filter(Boolean),colors:$('pColors').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('pDescription').value.trim(),features:$('pFeatures').value.split(',').map(x=>x.trim()).filter(Boolean),material:$('pMaterial').value.trim(),care:$('pCare').value.trim(),sku:$('pSku').value.trim(),active:$('pActive').checked,image:allImages[0]||'',images:allImages};
-  if(!p.image && !files.length)throw Error('Upload at least one product image.');
-  const id=$('pId').value;
-  if(mode==='demo'){
-   if(id){const i=products.findIndex(x=>String(x.id)===id);if(i<0)throw Error('This product could not be found. Refresh the product list and try again.');products[i]={...products[i],...p}}
-   else products.unshift({...p,id:'p'+Date.now(),created_at:new Date().toISOString()});
-   setLocal('products',products);
-  }else{
-   if(id)await api('/rest/v1/products?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(p)});
-   else await api('/rest/v1/products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(p)});
-  }
-  $('productMessage').textContent='Product saved successfully with '+allImages.length+' photo(s).';
-  $('pImageFile').value='';
-  editingImages=allImages;
-  $('productEditor').hidden=true;
-  await loadAll();
- }catch(err){$('productMessage').textContent=err.message||'Could not save product. Please try again.'}
- finally{submit.disabled=false;submit.textContent=originalText}
 };
 async function deleteProduct(id){if(!confirm('Delete this product?'))return;if(mode==='demo'){products=products.filter(p=>String(p.id)!==String(id));setLocal('products',products)}else await api('/rest/v1/products?id=eq.'+encodeURIComponent(id),{method:'DELETE'});renderAll()}
 $('productList').onclick=e=>{let edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit)openEditor(products.find(p=>String(p.id)===edit));if(del)deleteProduct(del)};$('addProductBtn').onclick=()=>openEditor(null);$('cancelEdit').onclick=()=>$('productEditor').hidden=true;$('productSearch').oninput=renderProducts;$('productCategoryFilter').onchange=renderProducts;

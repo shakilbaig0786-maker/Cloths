@@ -1,24 +1,14 @@
 {
-  "name": "Mirza Cloths — Custom Clothing",
+  "name": "Mirza Cloths — Fashion Store",
   "short_name": "Mirza Cloths",
-  "description": "Design and order clothing customized for you.",
+  "description": "Shop everyday fashion and elevated essentials from Mirza Cloths.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f3ee",
-  "theme_color": "#171513",
+  "background_color": "#f5f2eb",
+  "theme_color": "#171612",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
   ]
 }

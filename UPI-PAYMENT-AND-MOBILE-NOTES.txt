@@ -1,0 +1,26 @@
+MIRZA CLOTHS — PAYMENT AND MOBILE SUPPORT
+
+PAYMENT METHOD
+- Checkout uses direct UPI only.
+- UPI payee: 918976138535@waicici
+- Customer sees an amount-specific UPI QR and an Open UPI App link.
+- On a phone, Open UPI App hands off to a supported installed UPI app.
+- On desktop, scan the QR using a UPI app on a phone.
+- No Razorpay account, Razorpay API key, or payment gateway configuration is used.
+
+IMPORTANT PAYMENT LIMITATION
+A UPI ID / UPI intent does not provide the website with trusted payment confirmation.
+The customer can complete the bank transfer directly to the UPI ID, but the store owner
+must verify the incoming payment in their bank/UPI app before marking the order paid.
+The I HAVE PAID button sends the order reference to the store WhatsApp for manual checking.
+Never mark an order paid based only on a screenshot.
+
+SUPABASE
+You can run the supplied complete SQL in Supabase after the storefront is ready.
+Until Supabase is connected and the order endpoint is deployed, the UPI payment handoff
+can still be opened, but the site cannot persist orders to the live database.
+
+MOBILE
+All main storefront pages and admin screens have responsive layouts. PWA installation
+requires HTTPS on the deployed website. Android: use the browser's Install App option.
+iPhone/iPad: Share > Add to Home Screen.

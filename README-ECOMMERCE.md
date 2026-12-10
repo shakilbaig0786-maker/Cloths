@@ -134,8 +134,6 @@ The product table and Local Preview product list start empty. No third-party mod
 For direct UPI, the configured beneficiary is `918976138535@waicici`. This launches a UPI intent and records a pending order when the Supabase function is deployed. The store cannot independently confirm a bank transfer from the UPI ID alone. Verify the transaction in your bank/merchant app and update the order's payment status through your secure operations process. direct UPI checkout is the recommended automated online payment path.
 
 
-## MIRZA CLOTHS interactive visiting card (added)
-The two supplied black-and-gold visiting-card images are used as the two faces of a floating card on all public storefront pages. Tap/click the small card to flip it; press and hold for about half a second to open the large card with a short synthesized chime. Tap the large card to flip it and press Escape or tap outside to close. The sound is generated locally with Web Audio after the user's gesture; no external audio file or third-party model is used. The assets are `assets/mirza-visiting-card-logo.png` and `assets/mirza-visiting-card-contact.png`.
 
 ## Direct UPI details
 Direct UPI payment handoff is configured for `918976138535@waicici`. A UPI app handoff does not prove payment or automatically confirm settlement; verify the transaction in your merchant/bank app or use the configured direct UPI checkout for server-verified payment status.

@@ -6,8 +6,8 @@ const CORE = [
   "./style.css", "./pages.css", "./admin.css", "./store.js", "./pages.js",
   "./admin.js", "./product-wheel.js", "./product-detail.js", "./product-detail.css",
   "./customize.js", "./customize.css", "./site-content.js", "./supabase-config.js",
-  "./pwa.js", "./visiting-card.js", "./visiting-card.css",
-  "./assets/mirza-visiting-card-contact.png", "./assets/mirza-visiting-card-logo.png",
+  "./pwa.js",
+
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"
 ];
 self.addEventListener("install", event => {

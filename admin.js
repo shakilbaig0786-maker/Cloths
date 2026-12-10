@@ -1,4 +1,4 @@
-(()=>{'use strict';const $=id=>document.getElementById(id),cfg={url:(window.MIRZA_SUPABASE_URL||'').replace(/\/$/,''),key:window.MIRZA_SUPABASE_ANON_KEY||''};let token='',mode='demo',products=[],orders=[],categories=['T-Shirts','Dresses','Shirts','Bottoms','Co-ord Sets','Hoodies','Denim','Outerwear','Accessories'],editingImages=[];const seed=[];function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}function msg(t){$('loginMessage').textContent=t}function getLocal(k,f){try{return JSON.parse(localStorage.getItem('mirza_'+k)||'null')??f}catch{return f}}function setLocal(k,v){localStorage.setItem('mirza_'+k,JSON.stringify(v))}async function api(path,opts={}){let r=await fetch(cfg.url+path,{...opts,headers:{apikey:cfg.key,Authorization:'Bearer '+(token||cfg.key),'Content-Type':'application/json',...(opts.headers||{})}});let d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.message||d?.msg||d?.error||'Request failed '+r.status);return d}function enter(m){mode=m;$('loginView').hidden=true;$('dashboardView').hidden=false;$('logoutBtn').hidden=false;$('modeBadge').textContent=mode==='demo'?'LOCAL PREVIEW':'SUPABASE CONNECTED';$('modeBadge').style.color=mode==='demo'?'#e3c78f':'#a7d1a8';loadAll()}
+(()=>{'use strict';const $=id=>document.getElementById(id),cfg={url:(window.MIRZA_SUPABASE_URL||'').replace(/\/$/,''),key:window.MIRZA_SUPABASE_ANON_KEY||''};let token='',mode='demo',products=[],orders=[],categories=['T-Shirts','Dresses','Shirts','Bottoms','Co-ord Sets','Hoodies','Denim','Outerwear','Accessories'],editingImages=[],selectedProductFiles=[];const seed=[];function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}function msg(t){$('loginMessage').textContent=t}function getLocal(k,f){try{return JSON.parse(localStorage.getItem('mirza_'+k)||'null')??f}catch{return f}}function setLocal(k,v){localStorage.setItem('mirza_'+k,JSON.stringify(v))}async function api(path,opts={}){let r=await fetch(cfg.url+path,{...opts,headers:{apikey:cfg.key,Authorization:'Bearer '+(token||cfg.key),'Content-Type':'application/json',...(opts.headers||{})}});let d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.message||d?.msg||d?.error||'Request failed '+r.status);return d}function enter(m){mode=m;$('loginView').hidden=true;$('dashboardView').hidden=false;$('logoutBtn').hidden=false;$('modeBadge').textContent=mode==='demo'?'LOCAL PREVIEW':'SUPABASE CONNECTED';$('modeBadge').style.color=mode==='demo'?'#e3c78f':'#a7d1a8';loadAll()}
 $('loginBtn').onclick=async()=>{if(!cfg.url||!cfg.key)return msg('Supabase is not configured. Use local preview or set your project URL and anon key.');try{let d=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('loginEmail').value.trim(),password:$('loginPassword').value})});token=d.access_token;enter('supabase')}catch(e){msg(e.message)}};$('demoBtn').onclick=()=>enter('demo');$('logoutBtn').onclick=()=>{token='';$('dashboardView').hidden=true;$('loginView').hidden=false;$('logoutBtn').hidden=true};
 async function loadAll(){if(mode==='demo'){products=getLocal('products',[]);orders=getLocal('orders',[]);categories=getLocal('categories',categories)}else{try{[products,orders]=await Promise.all([api('/rest/v1/products?select=*&order=created_at.desc'),api('/rest/v1/store_orders?select=*&order=created_at.desc')]);let c=await api('/rest/v1/categories?select=*&order=name');categories=c.map(x=>x.name)}catch(e){alert('Could not load store data: '+e.message);return}}renderAll()}
 function renderAll(){ $('statProducts').textContent=products.length;$('statStock').textContent=products.reduce((a,p)=>a+Number(p.stock||0),0);$('statOrders').textContent=orders.length;$('statSales').textContent=money(orders.filter(o=>o.payment_status==='paid').reduce((a,o)=>a+Number(o.total||0),0));$('recentOrders').innerHTML=orders.slice(0,5).map(orderHtml).join('')||'<p class="admin-muted">No orders yet.</p>';renderProducts();renderCategories();renderOrders();fillCategorySelect();loadBannerSettings();loadStoreSettings()}
@@ -7,10 +7,10 @@ function renderProducts(){let q=$('productSearch').value.toLowerCase(),cat=$('pr
 function fillCategorySelect(){let opts=categories.map(c=>`<option>${esc(c)}</option>`).join('');$('pCategory').innerHTML=opts;$('productCategoryFilter').innerHTML='<option value="">All categories</option>'+opts}
 function renderCategories(){$('categoryList').innerHTML=categories.map(c=>`<div class="category-row"><b>${esc(c)}</b><button class="admin-secondary" data-del-cat="${esc(c)}">REMOVE</button></div>`).join('')}
 function renderOrders(){let q=$('orderSearch').value.toLowerCase(),s=$('orderStatusFilter').value;let list=orders.filter(o=>(!s||o.status===s)&&(!q||JSON.stringify(o).toLowerCase().includes(q)));$('orderList').innerHTML=list.map(orderHtml).join('')||'<p class="admin-muted">No orders found.</p>'}
-function openEditor(p){$('productEditor').hidden=false;$('editorTitle').textContent=p?'EDIT PRODUCT':'ADD A PRODUCT';$('pId').value=p?.id||'';$('pImageFile').value='';$('productMessage').textContent='';$('pName').value=p?.name||'';$('pCategory').value=p?.category||categories[0];$('pPrice').value=p?.price??'';$('pCompare').value=p?.mrp||p?.compare_at||'';$('pStock').value=p?.stock??0;$('pTag').value=p?.tag||'';$('pSizes').value=(p?.sizes||['S','M','L','XL']).join(', ');$('pColors').value=(p?.colors||['Black']).join(', ');$('pDescription').value=p?.description||'';$('pFeatures').value=(p?.features||[]).join(', ');$('pMaterial').value=p?.material||'';$('pCare').value=p?.care||'';$('pSku').value=p?.sku||'';$('pActive').checked=p?.active!==false;editingImages=p?.images||[p?.image].filter(Boolean);renderImagePreview();$('productEditor').scrollIntoView({behavior:'smooth',block:'start'})}
+function openEditor(p){$('productEditor').hidden=false;$('editorTitle').textContent=p?'EDIT PRODUCT':'ADD A PRODUCT';$('pId').value=p?.id||'';$('pImageFile').value='';selectedProductFiles=[];$('productMessage').textContent='';$('pName').value=p?.name||'';$('pCategory').value=p?.category||categories[0];$('pPrice').value=p?.price??'';$('pCompare').value=p?.mrp||p?.compare_at||'';$('pStock').value=p?.stock??0;$('pTag').value=p?.tag||'';$('pSizes').value=(p?.sizes||['S','M','L','XL']).join(', ');$('pColors').value=(p?.colors||['Black']).join(', ');$('pDescription').value=p?.description||'';$('pFeatures').value=(p?.features||[]).join(', ');$('pMaterial').value=p?.material||'';$('pCare').value=p?.care||'';$('pSku').value=p?.sku||'';$('pActive').checked=p?.active!==false;editingImages=p?.images||[p?.image].filter(Boolean);renderImagePreview();$('productEditor').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderImagePreview(){
  const saved=editingImages.map(src=>`<img src="${esc(src)}" alt="Product photo">`).join('');
- const pending=[...$('pImageFile').files].map((file,i)=>`<figure class="pending-photo"><img src="${URL.createObjectURL(file)}" alt="Selected product photo"><figcaption>Ready to upload</figcaption></figure>`).join('');
+ const pending=selectedProductFiles.map((file,i)=>`<figure class="pending-photo"><img src="${URL.createObjectURL(file)}" alt="Selected product photo"><figcaption>Ready to upload</figcaption></figure>`).join('');
  $('imagePreview').innerHTML=saved+pending;
 }
 async function uploadFile(file){
@@ -25,12 +25,13 @@ async function uploadFile(file){
  return cfg.url+'/storage/v1/object/public/product-media/'+path;
 }
 $('pImageFile').onchange=()=>{
- const files=[...$('pImageFile').files];
- if(files.some(f=>!f.type.startsWith('image/'))){$('productMessage').textContent='Please select image files only.';$('pImageFile').value='';return}
- if(files.some(f=>f.size>12*1024*1024)){$('productMessage').textContent='Each photo must be smaller than 12 MB.';$('pImageFile').value='';return}
- $('productMessage').textContent=files.length?files.length+' photo(s) selected. They will upload when you save.':'';
- renderImagePreview();
-};
+  const files=Array.from($('pImageFile').files||[]);
+  if(files.some(f=>!f.type||!f.type.startsWith('image/'))){$('productMessage').textContent='Please select image files only.';$('pImageFile').value='';selectedProductFiles=[];return}
+  if(files.some(f=>f.size>12*1024*1024)){$('productMessage').textContent='Each photo must be smaller than 12 MB.';$('pImageFile').value='';selectedProductFiles=[];return}
+  selectedProductFiles=files.slice();
+  $('productMessage').textContent=files.length?files.length+' photo(s) selected. They will upload when you save.':'';
+  renderImagePreview();
+ };
 $('productForm').onsubmit=async e=>{
  e.preventDefault();
  const submit=$('productForm').querySelector('[type="submit"]');
@@ -39,7 +40,7 @@ $('productForm').onsubmit=async e=>{
  const originalText=submit.textContent;
  submit.textContent='UPLOADING & SAVING…';
  try{
-  const files=[...$('pImageFile').files];
+  const files=Array.from($('pImageFile').files||[]);
   if(files.some(f=>!f.type.startsWith('image/')))throw Error('Please select image files only.');
   if(files.some(f=>f.size>12*1024*1024))throw Error('Each product photo must be smaller than 12 MB.');
   const uploaded=[];
@@ -49,7 +50,7 @@ $('productForm').onsubmit=async e=>{
   }
   const allImages=[...editingImages,...uploaded].filter(Boolean);
   const p={name:$('pName').value.trim(),category:$('pCategory').value,price:Number($('pPrice').value),mrp:Number($('pCompare').value)||0,compare_at:Number($('pCompare').value)||0,stock:Number($('pStock').value),tag:$('pTag').value.trim(),sizes:$('pSizes').value.split(',').map(x=>x.trim()).filter(Boolean),colors:$('pColors').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('pDescription').value.trim(),features:$('pFeatures').value.split(',').map(x=>x.trim()).filter(Boolean),material:$('pMaterial').value.trim(),care:$('pCare').value.trim(),sku:$('pSku').value.trim(),active:$('pActive').checked,image:allImages[0]||'',images:allImages};
-  if(!p.image)throw Error('Add at least one product photo before continuing.');
+  if(!p.image && !files.length)throw Error('Upload at least one product image.');
   const id=$('pId').value;
   if(mode==='demo'){
    if(id){const i=products.findIndex(x=>String(x.id)===id);if(i<0)throw Error('This product could not be found. Refresh the product list and try again.');products[i]={...products[i],...p}}

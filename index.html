@@ -1,1 +1,163 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171612"><meta name="description" content="Mirza Cloths — elevated everyday fashion."><title>MIRZA CLOTHS — Wear Your Story</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"></head><body><div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹1,499 · NEW SEASON, NEW YOU</div><header class="header"><button class="icon-btn mobile-menu" id="menuToggle" aria-expanded="false" aria-label="Open menu">☰</button><a class="brand" href="index.html">MIRZA<span>CLOTHS</span></a><nav id="nav" class="site-nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="shop.html#category=Dresses">Dresses</a><a href="shop.html#category=All">Collections</a><a href="lookbook.html">Motion Studio</a><a href="customize.html">Customise</a><a href="about.html">Our Story</a><a href="contact.html">Contact</a></nav><div class="head-actions"><a class="icon-btn" href="shop.html">⌕</a><a class="icon-btn" href="admin.html" aria-label="Admin">♙</a><a class="cart-trigger" href="shop.html">SHOP ↗</a></div></header><main><section class="page-hero home-hero"><div class="home-hero-image"></div><div class="home-hero-copy"><p class="eyebrow">MIRZA CLOTHS · NEW SEASON</p><h1>WEAR<br><i>YOUR STORY.</i></h1><p>Elevated everyday clothing. Your style, your edit.</p><a class="light-button" href="shop.html">EXPLORE THE STORE ↗</a></div></section><section class="home-links"><a class="home-tile" href="shop.html"><span>01 / THE CATALOGUE</span><b>SHOP ALL</b><i>Discover every piece ↗</i></a><a class="home-tile" href="shop.html#category=Dresses"><span>02 / THE DRESS EDIT</span><b>DRESSES</b><i>Find your fit ↗</i></a><a class="home-tile" href="shop.html#category=All"><span>03 / CURATED FOR YOU</span><b>COLLECTIONS</b><i>Explore the edits ↗</i></a><a class="home-tile" href="lookbook.html"><span>04 / IN MOTION</span><b>MOTION STUDIO</b><i>See products come alive ↗</i></a></section><section class="home-note"><p class="eyebrow">DRESS LIKE YOU MEAN IT</p><h2>Style is personal.<br><em>Make it yours.</em></h2><a class="text-link" href="about.html">THE MIRZA STORY ↗</a></section></main><footer class="site-footer"><a class="brand" href="index.html">MIRZA<span>CLOTHS</span></a><div class="footer-links"><a href="shop.html">Shop</a><a href="shop.html#category=Dresses">Dresses</a><a href="lookbook.html">Motion Studio</a><a href="customize.html">Customise</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div><small>© <span id="year"></span> MIRZA CLOTHS</small></footer><script src="supabase-config.js"></script><script src="pages.js"></script><script src="pwa.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mirza Cloths makes custom clothing to your size and design. Bring your own cloth, tell us what you want, and order on WhatsApp. Shirts, kurtas, jackets, hoodies and more.">
+  <meta name="theme-color" content="#171513">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Mirza Cloths | Custom Clothing Made to Your Size</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top" class="site-header">
+  <a class="logo" href="#">MIRZA <span>CLOTHS</span></a>
+  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+    <a href="#top">Home</a><a href="#style-inspiration">Style Inspiration</a><a href="#customize">Customize</a><a href="#pricing">Pricing</a><a href="#how-it-works">How It Works</a><a href="#my-order">My Order</a><a href="#contact">Contact</a><a class="nav-account" href="#account">Account</a>
+  </nav>
+  <div class="header-actions">
+    <a class="header-whatsapp" href="https://wa.me/918976138535?text=Hello%20Mirza%20Cloths%2C%20I%27d%20like%20to%20ask%20about%20custom%20clothing." target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+    <a class="header-contact" href="#my-order">My Order <span id="orderCount">0</span></a><a class="account-shortcut" href="#account" aria-label="My account">Account</a>
+    <button class="menu-button" id="menuBtn" aria-label="Toggle navigation menu" aria-controls="mainNav" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">CUSTOM CLOTHING · MADE TO YOUR SIZE</p>
+      <h1>Clothing made<br>your way.</h1>
+      <p class="hero-sub">Tell us the garment, size and design. Bring your own cloth and we’ll make it for you — with the price and measurements confirmed with you on WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="hero-btn hero-btn-primary" href="#customize">Start your custom order</a>
+        <a class="hero-btn hero-btn-wa" href="https://wa.me/918976138535?text=Hello%20Mirza%20Cloths%2C%20I%27d%20like%20to%20ask%20about%20custom%20clothing." target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>Ask on WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+  <ul class="trust-strip" aria-label="Why customers choose Mirza Cloths">
+    <li><strong>Made to your size</strong><span>Standard, extended or fully custom measurements</span></li>
+    <li><strong>Your design</strong><span>Print, embroidery, name or logo placement</span></li>
+    <li><strong>Bring your own cloth</strong><span>You supply the fabric; we do the making</span></li>
+    <li><strong>Confirmed on WhatsApp</strong><span>Price, measurements and delivery agreed first</span></li>
+  </ul>
+
+
+
+  <section class="model-gallery" id="style-inspiration" aria-labelledby="modelsTitle">
+    <div class="section-heading"><p class="eyebrow">STYLE INSPIRATION</p><h2 id="modelsTitle">FIND YOUR LOOK</h2><p>Style inspiration only — these are not products for sale. Every outfit is customized to your request.</p></div>
+    <div class="model-grid model-editorial-grid">
+      <article class="model-card model-card-wide"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1400&q=90" alt="Men’s jacket and streetwear product display" loading="lazy"><div class="model-caption"><span>01 / EVERYDAY</span><h3>Streetwear, Styled</h3><p>Relaxed layers and confident everyday fits.</p></div></article>
+      <article class="model-card"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=90" alt="Men’s clothing collection on display" loading="lazy"><div class="model-caption"><span>02 / SMART CASUAL</span><h3>Clean &amp; Refined</h3><p>Sharp silhouettes with a modern finish.</p></div></article>
+      <article class="model-card"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=90" alt="Men’s outerwear product display" loading="lazy"><div class="model-caption"><span>03 / OUTERWEAR</span><h3>Layered Looks</h3><p>Make your jacket or hoodie the statement.</p></div></article>
+    </div>
+    <a class="gallery-cta" href="#customize">CUSTOMIZE A LOOK <span>↗</span></a>
+  </section>
+
+  <section class="customizer-section" id="customize">
+    <div class="section-heading"><p class="eyebrow">MADE YOUR WAY</p><h2>CUSTOMIZE YOUR CLOTHES</h2><p>Tell us what you want made. There are no fixed product prices or ready-made items.</p></div>
+    <form class="customizer-form" id="customizerForm">
+      <label>Garment <span class="field-help">Start typing to search or choose a garment.</span><input id="customType" name="garment" list="garmentOptions" placeholder="Search garments…" autocomplete="off" required><datalist id="garmentOptions">
+        <option value="T-shirt"><option value="Polo T-shirt"><option value="Oversized T-shirt"><option value="Printed T-shirt"><option value="Shirt"><option value="Casual shirt"><option value="Formal shirt"><option value="Linen shirt"><option value="Kurta"><option value="Pathani suit"><option value="Hoodie"><option value="Zip-up hoodie"><option value="Sweatshirt"><option value="Jacket"><option value="Denim jacket"><option value="Bomber jacket"><option value="Leather jacket"><option value="Blazer"><option value="Coat"><option value="Waistcoat"><option value="Suit"><option value="Sherwani"><option value="Nehru jacket"><option value="Jeans"><option value="Trousers"><option value="Formal pants"><option value="Chinos"><option value="Cargo pants"><option value="Joggers"><option value="Track pants"><option value="Shorts"><option value="Track suit"><option value="Tracksuit top"><option value="Tracksuit bottom"><option value="Vest"><option value="Tank top"><option value="Thermal wear"><option value="Underwear"><option value="Traditional wear"><option value="Uniform"><option value="Other">
+      </datalist></label>
+      <label id="otherGarmentWrap" hidden>Describe your garment<input id="otherGarment" type="text" maxlength="100" placeholder="e.g. waistcoat, uniform, thobe"><span class="field-help">Tell us what type of clothing you want.</span></label>
+      <label>Size <span class="field-help">Start typing to search or choose a size.</span><input id="customSize" name="size" list="sizeOptions" placeholder="Search sizes…" autocomplete="off" required><datalist id="sizeOptions">
+        <option value="XXS"><option value="XS"><option value="S"><option value="M"><option value="L"><option value="XL"><option value="XXL"><option value="3XL"><option value="4XL"><option value="5XL"><option value="28"><option value="30"><option value="32"><option value="34"><option value="36"><option value="38"><option value="40"><option value="42"><option value="44"><option value="46"><option value="48"><option value="50"><option value="Custom size">
+      </datalist><span class="field-help">Includes standard, extended and waist sizes. For custom size, measurements can be confirmed on WhatsApp.</span></label>
+      <fieldset class="material-choice">
+        <legend>Cloth requirement</legend>
+        <p class="material-note">Customers must provide their own cloth. Mirza Cloths does not supply cloth.</p>
+      </fieldset>
+      <label>Color<input id="customColor" placeholder="e.g. black, navy, cream" required></label>
+      <label class="full-width">Design / customization<textarea id="customDesign" rows="4" placeholder="Describe print, embroidery, name, logo placement, or other details"></textarea></label>
+      <label>Reference image (optional)<input id="designImage" type="file" accept="image/*"><span class="field-help">Attach a design idea; it will open with your WhatsApp message if supported.</span></label>
+      <div class="live-preview" aria-live="polite"><span class="preview-swatch" id="previewSwatch"></span><div><strong id="previewTitle">Your custom garment</strong><p id="previewDetails">Choose a garment, size and color to preview your selections.</p></div></div>
+      <label>Quantity<input id="customQuantity" type="number" min="1" value="1" required></label>
+      <button class="primary-button" type="submit">Add custom item to my order</button>
+      <p class="form-message" id="customMessage" aria-live="polite">Add one or more custom clothing requests, review them in My Order, then send the full order on WhatsApp. Price will be confirmed by Mirza Cloths.</p>
+    </form>
+  </section>
+
+  <section class="pricing-section" id="pricing" aria-labelledby="pricingTitle">
+    <div class="section-heading"><p class="eyebrow">PRICING</p><h2 id="pricingTitle">WHAT WILL IT COST?</h2><p>Every order is custom, so the final price depends on your request. Here’s how we quote.</p></div>
+    <div class="pricing-wrap">
+      <div class="price-table-host" id="priceTableHost" hidden></div>
+      <div class="price-factors">
+        <h3>Your price depends on</h3>
+        <ul>
+          <li>The garment you want made</li>
+          <li>Size and any custom measurements</li>
+          <li>Design work such as print, embroidery or logo placement</li>
+          <li>Quantity</li>
+        </ul>
+        <p>You provide the cloth. We confirm the final price with you on WhatsApp <strong>before your order is accepted</strong> — no online payment is taken on this website.</p>
+        <a class="quote-btn" href="https://wa.me/918976138535?text=Hello%20Mirza%20Cloths%2C%20please%20share%20a%20price%20estimate%20for%20a%20custom%20garment." target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>Get a price estimate on WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-section" id="how-it-works" aria-labelledby="stepsTitle">
+    <div class="section-heading"><p class="eyebrow">HOW IT WORKS</p><h2 id="stepsTitle">FROM IDEA TO FINISHED GARMENT</h2><p>Four simple steps. No account or payment needed to get started.</p></div>
+    <ol class="steps">
+      <li><span class="step-num">1</span><h3>Build your request</h3><p>Pick the garment, size and colour, and describe the design. Add as many items as you like to My Order.</p></li>
+      <li><span class="step-num">2</span><h3>Send it on WhatsApp</h3><p>Review your order and tap “Send my order on WhatsApp”. Your full request opens as a ready-to-send message.</p></li>
+      <li><span class="step-num">3</span><h3>We confirm the details</h3><p>We reply with the price, confirm measurements, and arrange how you’ll provide your cloth, plus delivery timing.</p></li>
+      <li><span class="step-num">4</span><h3>We make &amp; deliver</h3><p>Once everything is agreed, your order is made to the confirmed details and handed over or delivered.</p></li>
+    </ol>
+    <p class="steps-cta"><a href="#customize">Start your order ↗</a></p>
+  </section>
+
+  <section class="reviews-section" id="reviews" aria-labelledby="reviewsTitle" hidden>
+    <div class="section-heading"><p class="eyebrow">CUSTOMER REVIEWS</p><h2 id="reviewsTitle">WHAT CUSTOMERS SAY</h2><p>Words from customers who have ordered from Mirza Cloths.</p></div>
+    <div class="review-grid" id="reviewGrid"></div>
+  </section>
+
+  <section class="order-section" id="my-order">
+    <div class="section-heading"><p class="eyebrow">YOUR CUSTOM REQUESTS</p><h2>MY ORDER</h2><p>Review the clothing you want customized before sending your order.</p></div>
+    <div id="orderItems" class="order-items" aria-live="polite"><p class="empty-order">Your order is empty. Add a custom clothing request above.</p></div>
+    <div class="order-actions"><button class="primary-button" id="sendOrder" type="button" disabled>Send my order on WhatsApp</button><button class="clear-order" id="clearOrder" type="button">Clear order</button></div>
+    <p class="order-note">By sending an order you agree to our <a href="privacy.html">Privacy Policy</a>. No online payment or fixed prices. We will confirm the final price, measurements and delivery details with you on WhatsApp.</p>
+  </section>
+  <section class="account-section" id="account">
+    <div class="section-heading"><p class="eyebrow">YOUR DETAILS</p><h2>MY ACCOUNT</h2><p>Create a customer profile to keep your contact details and custom order history on this device.</p></div>
+    <div class="account-panel" id="accountPanel">
+      <form id="accountForm" class="account-form">
+        <label>Full name<input id="accountName" name="name" autocomplete="name" maxlength="80" required placeholder="Your full name"></label>
+        <label>WhatsApp number<input id="accountPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" required placeholder="e.g. +91 98765 43210"></label>
+        <label>Email address (optional)<input id="accountEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></label>
+        <div class="account-actions"><button class="primary-button" type="submit" id="saveAccount">Save my account</button><button class="clear-order" type="button" id="logoutAccount" hidden>Clear account from this device</button></div>
+        <p class="account-status" id="accountStatus" role="status" aria-live="polite">Your profile is saved only in this browser on this device. No password or payment details are collected. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      </form>
+      <div class="account-history"><h3>My custom order history</h3><div id="accountHistory"><p>No orders saved yet. Your order history will appear here after you open WhatsApp to send an order.</p></div></div>
+    </div>
+  </section>
+  <section class="statement"><p>YOUR IDEA. YOUR FIT.</p><h2>Tell us what you want.<br>We’ll help make it yours.</h2><p>Choose details above and send your request to our team.</p></section>
+
+</main>
+
+<section class="contact-section" id="contact" aria-labelledby="contactTitle">
+  <div class="section-heading"><p class="eyebrow">CONTACT</p><h2 id="contactTitle">TALK TO US ON WHATSAPP</h2><p>The fastest way to ask a question, share a design idea or get a price estimate.</p></div>
+  <div class="contact-actions">
+    <a class="contact-wa" href="https://wa.me/918976138535?text=Hello%20Mirza%20Cloths%2C%20I%27d%20like%20to%20ask%20about%20custom%20clothing." target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>Chat on WhatsApp · 89761 38535</span></a>
+    <a class="contact-alt" href="tel:+918655634685">Call 86556 34685</a>
+    <a class="contact-alt" href="mailto:mirzacloths.company@gmail.com">Email us</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a class="logo" href="#">MIRZA <span>CLOTHS</span></a>
+  <div class="footer-links"><a href="#customize">Customize</a><a href="#pricing">Pricing</a><a href="#how-it-works">How It Works</a><a href="privacy.html">Privacy Policy</a><a href="#shipping">Shipping &amp; Returns</a></div>
+  <p>WhatsApp 89761 38535 · Phone 86556 34685</p>
+  <p><a href="mailto:mirzacloths.company@gmail.com">mirzacloths.company@gmail.com</a></p>
+  <small>© <span id="year"></span> Mirza Cloths. All rights reserved.</small>
+  <div class="policy-notes" id="shipping"><h3>Shipping &amp; Returns</h3><p>Shipping timelines and charges will be confirmed before the order is accepted. For custom orders, if Mirza Cloths makes a mistake against the details confirmed with the customer, we will correct it at no additional cost. Other return or exchange requests are handled in accordance with applicable consumer law.</p></div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918976138535?text=Hello%20Mirza%20Cloths%2C%20I%27d%20like%20to%20ask%20about%20custom%20clothing." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>Chat on WhatsApp</span></a>
+
+<script src="supabase-config.js"></script>
+<script src="script.js" defer></script>
+<script src="site-content.js" defer></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body>
+</html>

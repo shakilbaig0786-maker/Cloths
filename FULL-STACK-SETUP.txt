@@ -1,34 +1,18 @@
-MIRZA CLOTHS ECOMMERCE SETUP
+MIRZA CLOTHS FULL PACKAGE (FRONTEND + BACKEND)
 
-See README-ECOMMERCE.md for the complete current setup.
+Folders:
+- mirza_launch_fixed/: customer PWA frontend plus admin.html dashboard.
+- mirza-orders-backend/: Cloudflare Worker API source, D1 schema and wrangler config.
 
-Backend resources:
-- supabase/schema.sql
-- supabase/functions/create-direct UPI-order/index.ts
-- supabase/functions/verify-direct UPI-payment/index.ts
-- supabase/functions/create-whatsapp-order/index.ts
+BEFORE DEPLOYMENT:
+1. Deploy mirza-orders-backend/src-index.js as a separate Worker named mirza-orders-api.
+2. Bind your existing D1 database to variable DB.
+3. Apply schema.sql in the D1 console. If you previously created the simple orders table from earlier instructions, run this migration first if updated_at is missing: ALTER TABLE orders ADD COLUMN updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP; CREATE TABLE IF NOT EXISTS order_events (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL, status TEXT NOT NULL, note TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(order_id) REFERENCES orders(id) ON DELETE CASCADE);
+4. Add Worker secrets ADMIN_PASSWORD and JWT_SECRET (32+ random characters). Never put these in frontend files or share them. Set ALLOWED_ORIGIN to https://mirza.cloths25.workers.dev.
+5. In mirza_launch_fixed/api-config.js replace YOUR-SUBDOMAIN with your actual Cloudflare workers.dev subdomain.
+6. Deploy the contents of mirza_launch_fixed/ to your existing static website. Open /admin.html for the admin dashboard.
+7. Test /api/health before testing customer orders.
 
-Never expose the Supabase service-role key or direct UPI Key Secret in frontend code.
+The customer order form sends a copy of the order to the API when configured, then opens WhatsApp. The dashboard reads and updates orders through the API. WhatsApp is still a separate handoff; the backend cannot confirm a message was actually sent. Reference images are not uploaded to the API.
 
-
-LATEST ADMIN / PWA UPDATE
-- Our Story page no longer shows a stock/reference photo by default. In Admin > Banners & UI, upload an optional Our Story photo or use REMOVE OUR STORY PHOTO.
-- Product editor includes Selling Price and MRP, stock, sizes, colours, SKU, fabric, care and features. The storefront shows MRP as the crossed-out comparison price.
-- Admin > Video Templates accepts either an MP4/WebM blank animation video OR a still blank animation photo, plus a selected product and transparent garment overlay. Photo templates receive a subtle motion treatment on Motion Studio. This is 2D overlay compositing, not automatic 3D garment simulation.
-- PWA install support is included. Deploy the site over HTTPS (or localhost for testing), open it in a supported browser, and use INSTALL APP. On iPhone/iPad, use Share > Add to Home Screen.
-- Run the updated supabase/schema.sql in Supabase SQL Editor to add the products.mrp column and public story-photo setting access. Product inventory remains empty until you add products.
-
-
-DIRECT UPI PAYMENT (NO PAYMENT GATEWAY)
----------------------------------------
-The checkout has one payment method: direct UPI to 918976138535@waicici.
-Customers receive an amount-specific UPI QR and an Open UPI App link. On mobile,
-the link can hand off to an installed UPI app; on desktop, customers scan the QR
-using their phone. No Razorpay account, API key, or gateway setup is required.
-UPI transfers settle to the supplied UPI ID. The site cannot independently verify
-a bank transfer from a static UPI ID, so orders remain pending until the store
-owner checks the bank/UPI receipt and confirms payment. Supabase SQL can be run
-when the backend is ready; until then, checkout can still launch the UPI intent,
-but pending order persistence requires the Supabase order endpoint.
-The storefront, product pages, cart, and admin panel are responsive for mobile,
-tablet, and desktop. PWA installation is supported over HTTPS.
+Do not deploy until you have set the API URL and secrets. This ZIP is prepared source code, not a live deployment.

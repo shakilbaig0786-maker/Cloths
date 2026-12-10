@@ -5,8 +5,8 @@ Read README-ECOMMERCE.md for full installation, Supabase, direct UPI and deploym
 
 Quick preview:
 1. Run a local static server from this folder (python -m http.server 8000).
-2. Visit http://localhost:8000/mirza_launch_fixed/.
-3. Visit http://localhost:8000/mirza_launch_fixed/admin.html and choose OPEN LOCAL PREVIEW.
+2. Visit http://localhost:8000/index.html.
+3. Visit http://localhost:8000/admin.html and choose OPEN LOCAL PREVIEW.
 
 Local Preview is only for testing on one browser. Production use requires Supabase setup and  configured on the server.
 
@@ -44,3 +44,12 @@ when the backend is ready; until then, checkout can still launch the UPI intent,
 but pending order persistence requires the Supabase order endpoint.
 The storefront, product pages, cart, and admin panel are responsive for mobile,
 tablet, and desktop. PWA installation is supported over HTTPS.
+
+
+LATEST QUALITY FIXES
+- Fixed the Shop search Enter key so it scrolls to the product grid instead of a missing element.
+- Added Escape-key closing for the search, product modal, cart drawer, UPI modal and mobile navigation.
+- Improved mobile navigation state for assistive technology and close-after-navigation behaviour.
+- Improved small-screen product sizing, cart drawer spacing and UPI modal scrolling.
+- Added visible keyboard focus styling and safer reduced-motion handling.
+- Corrected local preview URLs to match this package's folder structure.

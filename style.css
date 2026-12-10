@@ -31,3 +31,34 @@
 .upi-payment-actions a,.upi-payment-actions button{display:flex;align-items:center;justify-content:center;text-decoration:none;font:700 9px var(--sans);letter-spacing:.08em;min-height:50px;padding:12px}
 .upi-order-ref{font-size:10px;color:#777;letter-spacing:.08em}
 @media(max-width:600px){.upi-payment-card{padding:32px 17px 20px}.upi-payment-card h2{font-size:27px}.upi-qr-wrap{width:218px;height:218px}.upi-payment-actions{grid-template-columns:1fr}.cart-bottom button{min-height:50px}.cart-bottom input{font-size:16px}}
+
+/* MIRZA CLOTHS quality + accessibility refinements */
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid #9a7747;outline-offset:3px}
+img{max-width:100%}
+button:disabled{cursor:not-allowed;opacity:.55}
+.product-image img,.category-card img,.editorial-image img{display:block}
+@media(max-width:650px){
+  .header{gap:8px}
+  .head-actions{margin-left:auto}
+  .header nav{max-height:calc(100dvh - 62px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 16px 24px #17161212}
+  .header nav a{font-size:11px;padding:4px 0}
+  .product-image{height:auto;aspect-ratio:3/4}
+  .product-card{min-width:0}
+  .product-info{overflow-wrap:anywhere}
+  .cart-drawer{padding:20px 16px}
+  .cart-bottom{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .search-panel input{font-size:clamp(24px,7vw,38px)}
+  .upi-payment-modal{padding:12px}
+  .upi-payment-card{max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+@media(max-width:380px){
+  .brand{font-size:16px}
+  .brand span{font-size:7px}
+  .head-actions{gap:5px}
+  .cart-trigger{padding:9px 10px}
+  .product-grid{gap:18px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
